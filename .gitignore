@@ -1,0 +1,28 @@
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Временные файлы Python
+__pycache__/
+*.py[cod]
+
+# Настройки IDE
+.idea/
+
+# Файлы баз данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Конфиденциальные настройки
+.env
+
+# Тестирование
+.pytest_cache/
+.coverage
+
+# Сборка приложения
+build/
+dist/
