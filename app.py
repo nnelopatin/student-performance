@@ -1,40 +1,47 @@
 
-import sqlite3
-import sys
+from database.connection import (
+    DATABASE_PATH,
+    get_connection,
+    initialize_database,
+)
 
 
 def main() -> None:
-    """Проверяет рабочее окружение проекта."""
+    """Запускает систему учёта успеваемости."""
 
-    print("=" * 50)
+    print("=" * 55)
     print("СИСТЕМА УЧЁТА УСПЕВАЕМОСТИ СТУДЕНТОВ")
-    print("=" * 50)
+    print("=" * 55)
 
-    print(f"Версия Python: {sys.version.split()[0]}")
-    print(f"Интерпретатор: {sys.executable}")
-    print(f"Версия SQLite: {sqlite3.sqlite_version}")
+    # Создаём базу данных и необходимые таблицы.
+    initialize_database()
 
-    with sqlite3.connect(":memory:") as connection:
-        connection.execute("""
-            CREATE TABLE students (
-                id INTEGER PRIMARY KEY,
-                full_name TEXT NOT NULL
-            )
+    print("\nБаза данных успешно инициализирована!")
+    print(f"Расположение: {DATABASE_PATH}")
+
+    # Получаем список созданных таблиц.
+    connection = get_connection()
+
+    try:
+        result = connection.execute("""
+            SELECT name
+            FROM sqlite_master
+            WHERE type = 'table'
+              AND name NOT LIKE 'sqlite_%'
+            ORDER BY name
         """)
 
-        connection.execute(
-            "INSERT INTO students (full_name) VALUES (?)",
-            ("Иванов Иван Иванович",)
-        )
+        tables = result.fetchall()
 
-        student = connection.execute(
-            "SELECT * FROM students"
-        ).fetchone()
+        print("\nСозданные таблицы:")
 
-        print(f"Тестовая запись: {student}")
+        for table in tables:
+            print(f"- {table['name']}")
 
-    print("=" * 50)
-    print("Проверка завершена успешно!")
+    finally:
+        connection.close()
+
+    print("\nИнициализация приложения завершена!")
 
 
 if __name__ == "__main__":
