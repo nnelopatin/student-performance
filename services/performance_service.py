@@ -18,6 +18,7 @@ class PerformanceRow:
     student: Student
     group: Group
     grades: dict[int, int]
+    course_result: int
     average_score: float | None
     achievements_count: int
 
@@ -34,6 +35,7 @@ def get_performance_rows(
         "full_name",
         "average_score",
         "achievements_count",
+        "course_result",
     }
 
     if sort_by not in valid_sort_options:
@@ -86,6 +88,9 @@ def get_performance_rows(
             for grade in student_grades
         }
 
+        # Общая сумма баллов за все практические работы.
+        course_result = sum(grades.values())
+
         if student_grades:
             average_score = round(
                 sum(grade.score for grade in student_grades)
@@ -102,6 +107,7 @@ def get_performance_rows(
                 student=student,
                 group=group,
                 grades=grades,
+                course_result=course_result,
                 average_score=average_score,
                 achievements_count=len(achievements),
             )
@@ -116,6 +122,12 @@ def get_performance_rows(
     elif sort_by == "achievements_count":
         rows.sort(
             key=lambda row: row.achievements_count,
+            reverse=descending,
+        )
+
+    elif sort_by == "course_result":
+        rows.sort(
+            key=lambda row: row.course_result,
             reverse=descending,
         )
 

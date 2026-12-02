@@ -1,6 +1,7 @@
 
 from datetime import datetime, timezone
 import tkinter as tk
+import sqlite3
 from tkinter import messagebox, ttk
 
 from models.achievement import Achievement

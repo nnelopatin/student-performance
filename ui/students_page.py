@@ -244,7 +244,6 @@ class StudentsPage(tk.Frame):
             cursor="hand2",
         )
 
-
     @staticmethod
     def _enable_entry_context_menu(entry: tk.Entry) -> None:
         """Добавляет контекстное меню и горячие клавиши."""
@@ -306,42 +305,6 @@ class StudentsPage(tk.Frame):
         entry.bind("<Control-KeyPress>", handle_control_key)
 
         # Дополнительный способ вставки.
-        entry.bind(
-            "<Shift-Insert>",
-            lambda event: (
-                entry.event_generate("<<Paste>>"),
-                "break",
-            )[1],
-        )
-
-        def show_context_menu(event) -> None:
-            """Показывает меню при нажатии правой кнопкой мыши."""
-
-            entry.focus_set()
-
-            context_menu.tk_popup(
-                event.x_root,
-                event.y_root,
-            )
-
-        entry.bind("<Button-3>", show_context_menu)
-
-        entry.bind(
-            "<Control-v>",
-            lambda event: (
-                entry.event_generate("<<Paste>>"),
-                "break",
-            )[1],
-        )
-
-        entry.bind(
-            "<Control-V>",
-            lambda event: (
-                entry.event_generate("<<Paste>>"),
-                "break",
-            )[1],
-        )
-
         entry.bind(
             "<Shift-Insert>",
             lambda event: (

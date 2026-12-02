@@ -243,6 +243,40 @@ class PerformanceServiceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_performance_rows(group_id=99999)
 
+    def test_calculate_course_result(self) -> None:
+        """Проверяет сумму баллов студента за все работы."""
+
+        rows = get_performance_rows()
+
+        ivan = next(
+            row for row in rows
+            if row.student.id == self.ivan_id
+        )
+
+        # Иван получил 90 и 70 баллов.
+        self.assertEqual(ivan.course_result, 160)
+
+        # Средний балл при этом составляет 80.
+        self.assertEqual(ivan.average_score, 80.0)
+
+    def test_sort_by_course_result_descending(self) -> None:
+        """Проверяет сортировку по сумме баллов."""
+
+        rows = get_performance_rows(
+            sort_by="course_result",
+            descending=True,
+        )
+
+        results = [
+            row.course_result
+            for row in rows
+        ]
+
+        self.assertEqual(
+            results,
+            [160, 160, 100, 0],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

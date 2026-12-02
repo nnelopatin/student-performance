@@ -14,6 +14,7 @@ class PerformancePage(tk.Frame):
         "По ФИО": "full_name",
         "По среднему баллу": "average_score",
         "По количеству достижений": "achievements_count",
+        "По результату курса": "course_result",
     }
 
     def __init__(self, parent: tk.Widget) -> None:
@@ -359,9 +360,13 @@ class PerformancePage(tk.Frame):
         """Настраивает динамические столбцы таблицы."""
 
         columns = (
-            ["id", "full_name", "group"]
-            + [f"work_{work.id}" for work in works]
-            + ["average_score", "achievements_count"]
+                ["id", "full_name", "group"]
+                + [f"work_{work.id}" for work in works]
+                + [
+                    "course_result",
+                    "average_score",
+                    "achievements_count",
+                ]
         )
 
         self.tree.configure(columns=columns)
@@ -372,19 +377,26 @@ class PerformancePage(tk.Frame):
             "group": "Группа",
             "average_score": "Средний балл",
             "achievements_count": "Достижения",
+            "course_result": "Сумма баллов",
         }
 
         widths = {
             "id": 55,
             "full_name": 190,
-            "group": 140,
+            "group": 220,
             "average_score": 115,
             "achievements_count": 110,
+            "course_result": 110,
         }
 
         self.tree.heading("id", text=headings["id"])
         self.tree.heading("full_name", text=headings["full_name"])
         self.tree.heading("group", text=headings["group"])
+
+        self.tree.heading(
+            "course_result",
+            text=headings["course_result"],
+        )
 
         for work in works:
             column = f"work_{work.id}"
@@ -469,7 +481,11 @@ class PerformancePage(tk.Frame):
         visible_count = 0
 
         for row in rows:
-            group_name = row.group.group_number
+            group_name = (
+                f"{row.group.admission_year} — "
+                f"{row.group.group_number} — "
+                f"подгруппа {row.group.subgroup_number}"
+            )
 
             searchable_text = (
                 f"{row.student.full_name} {group_name}"
@@ -491,6 +507,9 @@ class PerformancePage(tk.Frame):
                 values.append(
                     score if score is not None else "—"
                 )
+
+            # Общая сумма баллов за курс.
+            values.append(row.course_result)
 
             # Средний балл.
             values.append(

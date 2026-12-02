@@ -6,6 +6,7 @@ from ui.groups_page import GroupsPage
 from ui.grades_page import GradesPage
 from ui.achievements_page import AchievementsPage
 from ui.performance_page import PerformancePage
+from ui.statistics_page import StatisticsPage
 import tkinter as tk
 
 
@@ -161,6 +162,11 @@ class MainWindow(tk.Tk):
         if page_name == "Успеваемость":
             performance_page = PerformancePage(self.content)
             performance_page.pack(fill="both", expand=True)
+            return
+
+        if page_name == "Статистика":
+            statistics_page = StatisticsPage(self.content)
+            statistics_page.pack(fill="both", expand=True)
             return
 
         # Описания остальных разделов.
