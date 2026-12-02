@@ -3,6 +3,8 @@ from ui.dashboard_page import DashboardPage
 from ui.students_page import StudentsPage
 from ui.works_page import WorksPage
 from ui.groups_page import GroupsPage
+from ui.grades_page import GradesPage
+from ui.achievements_page import AchievementsPage
 import tkinter as tk
 
 
@@ -75,6 +77,7 @@ class MainWindow(tk.Tk):
             ("Группы", "Управление группами"),
             ("Практические работы", "Управление практическими работами"),
             ("Оценки", "Управление оценками"),
+            ("Достижения", "Достижения студентов"),
             ("Статистика", "Статистика успеваемости"),
         ]
 
@@ -141,6 +144,16 @@ class MainWindow(tk.Tk):
         if page_name == "Практические работы":
             works_page = WorksPage(self.content)
             works_page.pack(fill="both", expand=True)
+            return
+
+        if page_name == "Оценки":
+            grades_page = GradesPage(self.content)
+            grades_page.pack(fill="both", expand=True)
+            return
+
+        if page_name == "Достижения":
+            achievements_page = AchievementsPage(self.content)
+            achievements_page.pack(fill="both", expand=True)
             return
 
         # Описания остальных разделов.
