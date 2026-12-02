@@ -1,6 +1,7 @@
 
 from ui.dashboard_page import DashboardPage
 from ui.students_page import StudentsPage
+from ui.works_page import WorksPage
 from ui.groups_page import GroupsPage
 import tkinter as tk
 
@@ -135,6 +136,11 @@ class MainWindow(tk.Tk):
         if page_name == "Студенты":
             students_page = StudentsPage(self.content)
             students_page.pack(fill="both", expand=True)
+            return
+
+        if page_name == "Практические работы":
+            works_page = WorksPage(self.content)
+            works_page.pack(fill="both", expand=True)
             return
 
         # Описания остальных разделов.
