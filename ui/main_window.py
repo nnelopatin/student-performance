@@ -5,6 +5,7 @@ from ui.works_page import WorksPage
 from ui.groups_page import GroupsPage
 from ui.grades_page import GradesPage
 from ui.achievements_page import AchievementsPage
+from ui.performance_page import PerformancePage
 import tkinter as tk
 
 
@@ -79,6 +80,7 @@ class MainWindow(tk.Tk):
             ("Оценки", "Управление оценками"),
             ("Достижения", "Достижения студентов"),
             ("Статистика", "Статистика успеваемости"),
+            ("Успеваемость", "Сводная таблица успеваемости"),
         ]
 
         for page_name, _ in pages:
@@ -154,6 +156,11 @@ class MainWindow(tk.Tk):
         if page_name == "Достижения":
             achievements_page = AchievementsPage(self.content)
             achievements_page.pack(fill="both", expand=True)
+            return
+
+        if page_name == "Успеваемость":
+            performance_page = PerformancePage(self.content)
+            performance_page.pack(fill="both", expand=True)
             return
 
         # Описания остальных разделов.
