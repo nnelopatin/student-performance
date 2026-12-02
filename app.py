@@ -1,47 +1,19 @@
 
-from database.connection import (
-    DATABASE_PATH,
-    get_connection,
-    initialize_database,
-)
+from database.connection import initialize_database
+from ui.main_window import MainWindow
 
 
 def main() -> None:
-    """Запускает систему учёта успеваемости."""
+    """Запускает приложение."""
 
-    print("=" * 55)
-    print("СИСТЕМА УЧЁТА УСПЕВАЕМОСТИ СТУДЕНТОВ")
-    print("=" * 55)
-
-    # Создаём базу данных и необходимые таблицы.
+    # Подготавливаем базу данных.
     initialize_database()
 
-    print("\nБаза данных успешно инициализирована!")
-    print(f"Расположение: {DATABASE_PATH}")
+    # Создаём главное окно.
+    app = MainWindow()
 
-    # Получаем список созданных таблиц.
-    connection = get_connection()
-
-    try:
-        result = connection.execute("""
-            SELECT name
-            FROM sqlite_master
-            WHERE type = 'table'
-              AND name NOT LIKE 'sqlite_%'
-            ORDER BY name
-        """)
-
-        tables = result.fetchall()
-
-        print("\nСозданные таблицы:")
-
-        for table in tables:
-            print(f"- {table['name']}")
-
-    finally:
-        connection.close()
-
-    print("\nИнициализация приложения завершена!")
+    # Запускаем графический интерфейс.
+    app.mainloop()
 
 
 if __name__ == "__main__":
