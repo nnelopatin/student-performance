@@ -1,16 +1,26 @@
 
 import sqlite3
+import sys
 from pathlib import Path
 
 
-# Путь к папке с текущим файлом.
-DATABASE_DIR = Path(__file__).resolve().parent
+# Определяем расположение базы данных.
+# При запуске через Python она находится в папке database.
+# При запуске EXE — рядом с исполняемым файлом.
+if getattr(sys, "frozen", False):
+    DATABASE_DIR = Path(sys.executable).resolve().parent
+else:
+    DATABASE_DIR = Path(__file__).resolve().parent
+
+# Создаём папку, если она отсутствует.
+DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 
 # Путь к файлу базы данных.
 DATABASE_PATH = DATABASE_DIR / "student_performance.db"
 
 # Путь к SQL-файлу со структурой базы данных.
-SCHEMA_PATH = DATABASE_DIR / "schema.sql"
+# Он будет включён в сборку PyInstaller.
+SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
 
 def get_connection() -> sqlite3.Connection:

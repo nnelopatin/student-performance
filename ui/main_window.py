@@ -16,7 +16,7 @@ class MainWindow(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
 
-        self.title("Student Performance")
+        self.title("Учёт успеваемости")
         self.geometry("1100x700")
         self.minsize(900, 600)
 
@@ -58,7 +58,7 @@ class MainWindow(tk.Tk):
 
         logo = tk.Label(
             self.sidebar,
-            text="Student Performance",
+            text="Учёт успеваемости",
             font=("Arial", 16, "bold"),
             bg="#172338",
             fg="#FFFFFF",
